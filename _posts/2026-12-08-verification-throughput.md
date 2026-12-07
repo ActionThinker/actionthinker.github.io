@@ -15,8 +15,6 @@ cta_url: "https://getnexskill.com/online.html?from=verification-throughput#cours
 cta_campaign: verification-throughput
 ---
 
-# AI 干得越快，我越忙：瓶颈不在产出，在"验证吞吐"
-
 先说一个我自己的变化。
 
 以前我给 AI 派活，最常说的话是："你先把方案写出来，我看看。"现在我最常说的话变成了："验收标准写了吗？"
