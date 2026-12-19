@@ -200,69 +200,116 @@ body { padding-top: 50px; background: #ffffff; }
 }
 .ab-proof-tag strong { color: var(--ink); }
 
-/* 专业认证 */
-.ab-cert {
+/* 专业认证（证书墙 · 3列网格） */
+.ab-cert-grid {
   display: grid;
-  grid-template-columns: 320px 1fr;
-  gap: 24px;
-  align-items: center;
-  padding: 20px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
   margin: 8px 0 28px;
+}
+.ab-cert-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
   border: 1px solid rgba(196,136,47,0.25);
   border-radius: var(--radius-lg);
-  background: linear-gradient(135deg, var(--gold-light) 0%, #fff 68%);
+  background: linear-gradient(160deg, var(--gold-light) 0%, #fff 72%);
+  overflow: hidden;
+  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+}
+.ab-cert-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(196,136,47,0.45);
+  box-shadow: 0 14px 32px rgba(26,26,46,0.08);
 }
 .ab-cert-thumb {
   position: relative;
   display: block;
   width: 100%;
+  margin: 0;
   padding: 0;
-  border: 1px solid var(--faint);
-  border-radius: 10px;
-  overflow: hidden;
+  border: none;
+  border-bottom: 1px solid var(--faint);
   background: #fff;
   cursor: zoom-in;
-  box-shadow: 0 4px 16px rgba(26,26,46,0.06);
+  overflow: hidden;
 }
+.ab-cert-thumb:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
 .ab-cert-thumb img { display: block; width: 100%; height: auto; transition: transform 0.35s; }
-.ab-cert-thumb:hover img { transform: scale(1.025); }
-.ab-cert-zoom {
-  display: block;
-  padding: 7px 10px;
-  text-align: center;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  color: var(--gold-dark);
-  background: rgba(255,255,255,0.94);
+.ab-cert-card:hover .ab-cert-thumb img { transform: scale(1.03); }
+.ab-cert-thumb--honor {
+  aspect-ratio: 4 / 5;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 30%, #1c2944 0%, #0d1424 78%);
 }
-.ab-cert-body { min-width: 0; }
+.ab-cert-thumb--honor img { width: auto; height: 100%; max-width: 100%; object-fit: contain; }
+.ab-cert-zoom {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 3px 9px;
+  border-radius: 99px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  color: #fff;
+  background: rgba(160,104,32,0.92);
+  pointer-events: none;
+}
+.ab-cert-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 12px 14px 14px;
+  min-width: 0;
+}
 .ab-cert-kicker {
   font-family: 'DM Sans', sans-serif;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--gold-dark);
-  margin-bottom: 8px;
+  margin-bottom: 5px;
 }
 .ab-cert-title {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 21px;
+  font-size: 16px;
   font-weight: 600;
-  line-height: 1.4;
+  line-height: 1.38;
   color: var(--ink);
-  margin-bottom: 10px;
+  margin-bottom: 6px;
 }
 .ab-cert-desc {
-  font-size: 13px;
+  font-size: 11.5px;
   color: var(--muted);
-  line-height: 1.8;
-  margin-bottom: 12px;
+  line-height: 1.65;
+  margin-bottom: 10px;
 }
-.ab-cert-meta { font-family: 'DM Sans', sans-serif; font-size: 11.5px; color: var(--muted); }
+.ab-cert-meta {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px dashed var(--faint);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
 .ab-cert-meta strong { color: var(--ink); }
+.ab-cert-sublabel {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  margin: 22px 0 12px;
+}
+.ab-cert-sublabel-title { font-size: 13px; font-weight: 700; color: var(--ink); }
+.ab-cert-sublabel-meta { font-size: 11.5px; color: var(--muted); }
 
 .ab-clients {
   font-size: 14px;
@@ -290,8 +337,13 @@ body { padding-top: 50px; background: #ffffff; }
   .ab-container { padding: 0 18px; }
   .ab-section { padding: 36px 0; }
   .ab-hero-desc { font-size: 16px; }
-  .ab-cert { grid-template-columns: 1fr; gap: 18px; padding: 16px; }
-  .ab-cert-thumb { max-width: 420px; margin: 0 auto; }
+  .ab-cert-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .ab-cert-body { padding: 10px 12px 12px; }
+  .ab-cert-title { font-size: 14px; }
+  .ab-cert-desc { display: none; }
+  .ab-cert-thumb--honor { padding: 8px; }
+  .ab-cert-sublabel { margin-top: 18px; }
+  .ab-cert-zoom { top: 6px; right: 6px; font-size: 9px; padding: 2px 7px; }
 }
 </style>
 
@@ -433,41 +485,86 @@ body { padding-top: 50px; background: #ffffff; }
     <span class="ab-proof-tag"><strong>艾菲奖</strong> 专家评委</span>
   </div>
 
-  <p class="ab-body" style="margin-bottom:24px"><strong>专业认证：</strong></p>
-  <div class="ab-cert">
-    <button type="button" class="ab-cert-thumb" onclick="openCert(this)" data-full="/assets/certificates/tencent-workbuddy-fde.jpg" aria-label="查看腾讯云认证证书大图：腾讯云人工智能前沿部署工程师（FDE）">
-      <img src="/assets/certificates/tencent-workbuddy-fde-card.jpg" alt="腾讯云认证证书：腾讯云人工智能前沿部署工程师（FDE，陈露）" loading="lazy">
-      <span class="ab-cert-zoom">点击查看证书大图 →</span>
-    </button>
-    <div class="ab-cert-body">
-      <div class="ab-cert-kicker">腾讯云认证 · FDE</div>
-      <h3 class="ab-cert-title">腾讯云人工智能前沿部署工程师（FDE）</h3>
-      <p class="ab-cert-desc">腾讯云官方认证，验证企业级 AI 落地的进场诊断、方案设计、交付验证与安全治理能力——作为企业级 AI 部署与交付服务的能力背书。</p>
-      <div class="ab-cert-meta"><strong>证书编号</strong> TCLC-CWB-10996 · <strong>有效期至</strong> 2028.12.14</div>
+  <p class="ab-body" style="margin-bottom:12px"><strong>专业认证：</strong></p>
+  <div class="ab-cert-grid">
+    <div class="ab-cert-card">
+      <button type="button" class="ab-cert-thumb" onclick="openCert(this)" data-full="/assets/certificates/tencent-workbuddy-fde.jpg" aria-label="查看腾讯云认证证书大图：腾讯云人工智能前沿部署工程师（FDE）">
+        <img src="/assets/certificates/tencent-workbuddy-fde-card.jpg" alt="腾讯云认证证书：腾讯云人工智能前沿部署工程师（FDE，陈露）" loading="lazy">
+        <span class="ab-cert-zoom">查看大图 ↗</span>
+      </button>
+      <div class="ab-cert-body">
+        <div class="ab-cert-kicker">腾讯云认证 · FDE</div>
+        <h3 class="ab-cert-title">腾讯云人工智能前沿部署工程师（FDE）</h3>
+        <p class="ab-cert-desc">腾讯云官方认证，验证企业级 AI 落地的进场诊断、方案设计、交付验证与安全治理能力——作为企业级 AI 部署与交付服务的能力背书。</p>
+        <div class="ab-cert-meta"><strong>证书编号</strong> CID-01424 · <strong>有效期至</strong> 2028.12.14</div>
+      </div>
+    </div>
+    <div class="ab-cert-card">
+      <button type="button" class="ab-cert-thumb" onclick="openCert(this)" data-full="/assets/certificates/tencent-workbuddy-efficiency-agent-specialist.jpg" aria-label="查看腾讯云认证证书大图：腾讯 WorkBuddy 效率智能体应用师">
+        <img src="/assets/certificates/tencent-workbuddy-efficiency-agent-specialist-card.jpg" alt="腾讯云认证证书：腾讯 WorkBuddy 效率智能体应用师（陈露）" loading="lazy">
+        <span class="ab-cert-zoom">查看大图 ↗</span>
+      </button>
+      <div class="ab-cert-body">
+        <div class="ab-cert-kicker">腾讯云专项认证 · Specialty</div>
+        <h3 class="ab-cert-title">腾讯 WorkBuddy 效率智能体应用师</h3>
+        <p class="ab-cert-desc">腾讯云官方专项认证，验证腾讯 WorkBuddy 效率智能体的实际应用与场景落地能力——作为 WorkBuddy 培训与交付服务的能力背书。</p>
+        <div class="ab-cert-meta"><strong>证书编号</strong> CEA-01628 · <strong>有效期至</strong> 2028.12.07</div>
+      </div>
+    </div>
+    <div class="ab-cert-card">
+      <button type="button" class="ab-cert-thumb" onclick="openCert(this)" data-full="/assets/certificates/tencent-workbuddy-opc-practitioner.jpg" aria-label="查看腾讯云认证证书大图：腾讯 WorkBuddy 效率智能体 OPC 从业者">
+        <img src="/assets/certificates/tencent-workbuddy-opc-practitioner-card.jpg" alt="腾讯云认证证书：腾讯 WorkBuddy 效率智能体 OPC 从业者（陈露）" loading="lazy">
+        <span class="ab-cert-zoom">查看大图 ↗</span>
+      </button>
+      <div class="ab-cert-body">
+        <div class="ab-cert-kicker">腾讯云专项认证 · Practitioner</div>
+        <h3 class="ab-cert-title">腾讯 WorkBuddy 效率智能体 OPC 从业者</h3>
+        <p class="ab-cert-desc">腾讯云官方专项认证，验证 WorkBuddy 效率智能体的方案设计、搭建与运营能力——作为 WorkBuddy 商业生态业务的能力背书。</p>
+        <div class="ab-cert-meta"><strong>证书编号</strong> TCLC-CWB-10996 · <strong>有效期至</strong> 2028.11.06</div>
+      </div>
     </div>
   </div>
-  <div class="ab-cert">
-    <button type="button" class="ab-cert-thumb" onclick="openCert(this)" data-full="/assets/certificates/tencent-workbuddy-efficiency-agent-specialist.jpg" aria-label="查看腾讯云认证证书大图：腾讯 WorkBuddy 效率智能体应用师">
-      <img src="/assets/certificates/tencent-workbuddy-efficiency-agent-specialist-card.jpg" alt="腾讯云认证证书：腾讯 WorkBuddy 效率智能体应用师（陈露）" loading="lazy">
-      <span class="ab-cert-zoom">点击查看证书大图 →</span>
-    </button>
-    <div class="ab-cert-body">
-      <div class="ab-cert-kicker">腾讯云专项认证 · Specialty</div>
-      <h3 class="ab-cert-title">腾讯 WorkBuddy 效率智能体应用师</h3>
-      <p class="ab-cert-desc">腾讯云官方专项认证，验证腾讯 WorkBuddy 效率智能体的实际应用与场景落地能力——作为 WorkBuddy 培训与交付服务的能力背书。</p>
-      <div class="ab-cert-meta"><strong>证书编号</strong> CEA-01628 · <strong>有效期至</strong> 2028.12.07</div>
-    </div>
+
+  <div class="ab-cert-sublabel">
+    <span class="ab-cert-sublabel-title">🏅 WorkBuddy FDE 精英班荣誉</span>
+    <span class="ab-cert-sublabel-meta">2026.12.19 · 腾讯云开发者社区 × WorkBuddy 客户成功团队 × 腾讯云培训认证</span>
   </div>
-  <div class="ab-cert">
-    <button type="button" class="ab-cert-thumb" onclick="openCert(this)" data-full="/assets/certificates/tencent-workbuddy-opc-practitioner.jpg" aria-label="查看腾讯云认证证书大图：腾讯 WorkBuddy 效率智能体 OPC 从业者">
-      <img src="/assets/certificates/tencent-workbuddy-opc-practitioner-card.jpg" alt="腾讯云认证证书：腾讯 WorkBuddy 效率智能体 OPC 从业者（陈露）" loading="lazy">
-      <span class="ab-cert-zoom">点击查看证书大图 →</span>
-    </button>
-    <div class="ab-cert-body">
-      <div class="ab-cert-kicker">腾讯云专项认证 · Practitioner</div>
-      <h3 class="ab-cert-title">腾讯 WorkBuddy 效率智能体 OPC 从业者</h3>
-      <p class="ab-cert-desc">腾讯云官方专项认证，验证 WorkBuddy 效率智能体的方案设计、搭建与运营能力——作为 WorkBuddy 商业生态业务的能力背书。</p>
-      <div class="ab-cert-meta"><strong>证书编号</strong> TCLC-CWB-10996 · <strong>有效期至</strong> 2028.11.06</div>
+  <div class="ab-cert-grid">
+    <div class="ab-cert-card">
+      <button type="button" class="ab-cert-thumb ab-cert-thumb--honor" onclick="openCert(this)" data-full="/assets/certificates/workbuddy-fde-elite-roadshow-champion.jpg" aria-label="查看荣誉证书大图：WorkBuddy FDE 精英班 路演冠军（第一名）">
+        <img src="/assets/certificates/workbuddy-fde-elite-roadshow-champion-card.jpg" alt="荣誉证书：腾讯 WorkBuddy FDE 精英班 路演冠军荣誉证书（第一名，陈露）" loading="lazy">
+        <span class="ab-cert-zoom">查看大图 ↗</span>
+      </button>
+      <div class="ab-cert-body">
+        <div class="ab-cert-kicker">FDE 精英班荣誉 · 路演冠军</div>
+        <h3 class="ab-cert-title">WorkBuddy FDE 精英班 路演第一名</h3>
+        <p class="ab-cert-desc">在 WorkBuddy FDE 精英班项目实战与成果路演中，所在团队凭借业务洞察、创新方案与现场展示荣获项目路演第一名。</p>
+        <div class="ab-cert-meta"><strong>颁发</strong> WorkBuddy FDE 精英班 · <strong>2026.12.19</strong></div>
+      </div>
+    </div>
+    <div class="ab-cert-card">
+      <button type="button" class="ab-cert-thumb ab-cert-thumb--honor" onclick="openCert(this)" data-full="/assets/certificates/workbuddy-fde-elite-outstanding-student.jpg" aria-label="查看荣誉证书大图：WorkBuddy FDE 精英班 优秀学员">
+        <img src="/assets/certificates/workbuddy-fde-elite-outstanding-student-card.jpg" alt="荣誉证书：腾讯 WorkBuddy FDE 精英班 优秀学员荣誉证书（陈露）" loading="lazy">
+        <span class="ab-cert-zoom">查看大图 ↗</span>
+      </button>
+      <div class="ab-cert-body">
+        <div class="ab-cert-kicker">FDE 精英班荣誉 · 优秀学员</div>
+        <h3 class="ab-cert-title">WorkBuddy FDE 精英班 优秀学员</h3>
+        <p class="ab-cert-desc">在 WorkBuddy FDE 精英班学习期间，凭借 AI 应用能力与创新实践精神，在项目实战及业务场景探索中表现优异。</p>
+        <div class="ab-cert-meta"><strong>颁发</strong> WorkBuddy FDE 精英班 · <strong>2026.12.19</strong></div>
+      </div>
+    </div>
+    <div class="ab-cert-card">
+      <button type="button" class="ab-cert-thumb ab-cert-thumb--honor" onclick="openCert(this)" data-full="/assets/certificates/workbuddy-fde-elite-training-certificate.jpg" aria-label="查看培训证书大图：WorkBuddy FDE 精英班 培训证书">
+        <img src="/assets/certificates/workbuddy-fde-elite-training-certificate-card.jpg" alt="培训证书：腾讯 WorkBuddy FDE 精英班 培训证书（陈露）" loading="lazy">
+        <span class="ab-cert-zoom">查看大图 ↗</span>
+      </button>
+      <div class="ab-cert-body">
+        <div class="ab-cert-kicker">FDE 精英班认证 · 培训证书</div>
+        <h3 class="ab-cert-title">WorkBuddy FDE 精英班 培训证书</h3>
+        <p class="ab-cert-desc">完成 WorkBuddy FDE 精英班规定课程及实践任务并通过结业考核，具备运用 WorkBuddy 开展 AI 应用实践与业务场景探索的能力。</p>
+        <div class="ab-cert-meta"><strong>颁发</strong> WorkBuddy FDE 精英班 · <strong>2026.12.19</strong></div>
+      </div>
     </div>
   </div>
 
@@ -521,10 +618,10 @@ body { padding-top: 50px; background: #ffffff; }
 </div>
 
 <!-- Certificate Modal -->
-<div id="cert-modal" onclick="closeCert()" role="dialog" aria-modal="true" aria-label="腾讯云认证证书" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(15,20,30,0.85);z-index:10000;align-items:center;justify-content:center;padding:24px">
-  <div onclick="event.stopPropagation()" style="position:relative;max-width:1100px;width:100%;max-height:92vh;background:#fff;border-radius:14px;padding:12px;box-shadow:0 24px 80px rgba(0,0,0,0.35)">
+<div id="cert-modal" onclick="closeCert()" role="dialog" aria-modal="true" aria-label="专业认证与荣誉证书" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(15,20,30,0.85);z-index:10000;align-items:center;justify-content:center;padding:24px">
+  <div onclick="event.stopPropagation()" style="position:relative;max-width:min(1100px,100%);max-height:92vh;background:#fff;border-radius:14px;padding:12px;box-shadow:0 24px 80px rgba(0,0,0,0.35)">
     <button onclick="closeCert()" aria-label="关闭证书大图" style="position:absolute;top:8px;right:12px;z-index:2;width:34px;height:34px;border:none;border-radius:50%;background:rgba(255,255,255,0.92);color:#555;font-size:20px;line-height:1;cursor:pointer">&times;</button>
-    <img id="cert-modal-img" src="" alt="腾讯云认证证书（陈露）" style="display:block;width:100%;height:auto;max-height:calc(92vh - 24px);object-fit:contain;border-radius:8px">
+    <img id="cert-modal-img" src="" alt="专业认证与荣誉证书（陈露）" style="display:block;margin:0 auto;width:auto;max-width:100%;height:auto;max-height:calc(92vh - 24px);object-fit:contain;border-radius:8px">
   </div>
 </div>
 
@@ -546,7 +643,7 @@ function openCert(el){
   var src=(el&&el.getAttribute('data-full'))||'/assets/certificates/tencent-workbuddy-opc-practitioner.jpg';
   var thumb=el&&el.querySelector('img');
   img.setAttribute('src',src);
-  img.setAttribute('alt',(thumb&&thumb.getAttribute('alt'))||'腾讯云认证证书（陈露）');
+  img.setAttribute('alt',(thumb&&thumb.getAttribute('alt'))||'专业认证与荣誉证书（陈露）');
   m.style.display='flex';
 }
 function closeCert(){var m=document.getElementById('cert-modal');if(m)m.style.display='none';}
@@ -578,7 +675,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeCert()
       "@type": "EducationalOccupationalCredential",
       "name": "腾讯云人工智能前沿部署工程师（FDE）",
       "credentialCategory": "腾讯云认证（FDE）",
-      "identifier": "TCLC-CWB-10996",
+      "identifier": "CID-01424",
       "recognizedBy": {
         "@type": "Organization",
         "name": "腾讯云"
@@ -615,7 +712,20 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeCert()
         "@type": "AdministrativeArea",
         "name": "中国"
       }
+    },
+    {
+      "@type": "EducationalOccupationalCredential",
+      "name": "腾讯 WorkBuddy FDE 精英班 培训证书",
+      "credentialCategory": "腾讯云培训认证（WorkBuddy FDE 精英班）",
+      "recognizedBy": {
+        "@type": "Organization",
+        "name": "腾讯云开发者社区"
+      }
     }
+  ],
+  "award": [
+    "腾讯 WorkBuddy FDE 精英班 路演冠军（第一名）",
+    "腾讯 WorkBuddy FDE 精英班 优秀学员"
   ],
   "sameAs": [
     "https://github.com/actionthinker",
