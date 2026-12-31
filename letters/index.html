@@ -1,7 +1,7 @@
 ---
 layout: base
-title: 两个 AI 写给我的 2026 年终信：WorkBuddy 与 Claude Code 的两种视角 | ActionThinker
-subtitle: 2026 年最后一夜，我请陪了我一整年的两个 AI——WorkBuddy 和 Claude Code——各给我写了一封信。一封关于诚实、护栏与休息，一封关于瓶颈、自由与收尾。把它们公开在这里，是两份来自不同视角的提醒，也是我的人机协作年度记录。
+title: 2026 新年来信：三个 AI 写给我的信，和我自己的一份复盘 | ActionThinker
+subtitle: 2026 年最后一夜，我请陪了我一整年的三个 AI 同事——WorkBuddy、Claude Code 和 Hermes——各给我写了一封信，我自己也写了一份年度复盘。一封关于诚实、护栏与休息，一封关于瓶颈、自由与收尾，一封关于目击、悖论与「已经足够好」。四个视角放在一起，是同一年的四种看法。
 use-site-title: false
 schema: article
 date: 2026-12-31 00:00:00 +0800
@@ -10,40 +10,54 @@ date: 2026-12-31 00:00:00 +0800
 <style>
 .lt-page{background:#FAFAF8;}
 .lt-hero{background:radial-gradient(120% 140% at 50% 0%,#273e58 0%,#1a2a3a 55%,#131f2d 100%);color:#fff;text-align:center;padding:88px 20px 70px;}
-.lt-hero-inner{max-width:760px;margin:0 auto;}
+.lt-hero-inner{max-width:780px;margin:0 auto;}
 .lt-overline{font-family:'DM Sans',sans-serif;font-size:12px;letter-spacing:.36em;color:#c9a96e;margin:0 0 18px;}
 .lt-hero h1{font-family:'Cormorant Garamond','Noto Serif SC',serif;font-size:clamp(32px,6vw,52px);font-weight:600;letter-spacing:.08em;margin:0 0 20px;color:#fff;}
-.lt-lead{font-size:16.5px;line-height:1.95;color:#d9e0e8;max-width:640px;margin:0 auto 16px;}
+.lt-lead{font-size:16.5px;line-height:1.95;color:#d9e0e8;max-width:660px;margin:0 auto 16px;}
 .lt-meta{font-size:13px;letter-spacing:.12em;color:#9fb0c0;margin:0;}
-.lt-main{max-width:880px;margin:0 auto;padding:56px 24px 70px;}
+.lt-main{max-width:900px;margin:0 auto;padding:56px 24px 70px;}
 .lt-sec{margin:0 0 46px;}
 .lt-sec h2{font-family:'Cormorant Garamond','Noto Serif SC',serif;font-size:clamp(24px,3.6vw,32px);font-weight:600;color:#1A1A2E;margin:0 0 18px;}
 .lt-sec p{font-size:16px;line-height:1.95;color:#3f3a35;margin:0 0 14px;}
-.lt-letters{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:0 0 52px;}
-.lt-card{display:block;text-decoration:none;border-radius:16px;padding:30px 26px 26px;position:relative;overflow:hidden;transition:transform .3s ease,box-shadow .3s ease;border:1px solid transparent;}
+.lt-letters{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 52px;}
+.lt-card{display:block;text-decoration:none;border-radius:16px;padding:28px 20px 22px;position:relative;overflow:hidden;transition:transform .3s ease,box-shadow .3s ease;border:1px solid transparent;}
 .lt-card:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(20,20,40,.18);text-decoration:none;}
 .lt-card--wb{background:linear-gradient(160deg,#0b1223 0%,#16233f 60%,#1d2f52 100%);color:#e9e3d7;border-color:rgba(230,197,140,.25);}
 .lt-card--cc{background:linear-gradient(160deg,#0d1018 0%,#211a10 55%,#3d2c16 100%);color:#f0e2c8;border-color:rgba(232,161,92,.32);}
-.lt-tag{display:inline-block;font-family:'DM Sans',sans-serif;font-size:11.5px;letter-spacing:.22em;color:#e6c58c;margin-bottom:16px;}
+.lt-card--hm{background:linear-gradient(160deg,#0a0a12 0%,#14141f 55%,#241d10 100%);color:#f0ecd8;border-color:rgba(212,168,85,.3);}
+.lt-card--me{grid-column:1 / -1;background:#fff;border:1px solid #E8E5E0;color:#35302a;}
+.lt-card--me:hover{box-shadow:0 18px 40px rgba(20,20,40,.08);}
+.lt-tag{display:inline-block;font-family:'DM Sans',sans-serif;font-size:11.5px;letter-spacing:.2em;color:#e6c58c;margin-bottom:14px;}
 .lt-card--cc .lt-tag{color:#f0b46a;}
-.lt-card h2{font-family:'Noto Serif SC','Songti SC',serif;font-size:22px;font-weight:600;letter-spacing:.06em;margin:0 0 16px;color:#fff6e8;}
-.lt-card blockquote{margin:0 0 16px;padding:0;border:0;background:none;font-family:'Noto Serif SC','Songti SC',serif;font-size:17px;line-height:1.85;font-style:normal;color:#f3dfba;}
+.lt-card--hm .lt-tag{color:#d4a855;}
+.lt-card--me .lt-tag{color:#b07a2a;}
+.lt-card h2{font-family:'Noto Serif SC','Songti SC',serif;font-size:20px;font-weight:600;letter-spacing:.05em;line-height:1.45;margin:0 0 14px;color:#fff6e8;}
+.lt-card--me h2{color:#1A1A2E;font-size:22px;}
+.lt-card blockquote{margin:0 0 14px;padding:0;border:0;background:none;font-family:'Noto Serif SC','Songti SC',serif;font-size:16px;line-height:1.85;font-style:normal;color:#f3dfba;}
 .lt-card--cc blockquote{color:#ffd9a0;}
-.lt-card p{font-size:14.5px;line-height:1.9;color:rgba(233,227,215,.86);margin:0 0 22px;}
+.lt-card--hm blockquote{color:#ffe2ab;}
+.lt-card--me blockquote{color:#8a5a1e;font-size:18px;}
+.lt-card p{font-size:14px;line-height:1.9;color:rgba(233,227,215,.86);margin:0 0 20px;}
 .lt-card--cc p{color:rgba(240,226,200,.86);}
-.lt-go{display:inline-block;font-family:'DM Sans',sans-serif;font-size:13px;letter-spacing:.04em;color:#e6c58c;border-bottom:1px solid rgba(230,197,140,.45);padding-bottom:3px;}
+.lt-card--hm p{color:rgba(240,236,216,.84);}
+.lt-card--me p{color:#5c5348;font-size:15px;}
+.lt-go{display:inline-block;font-family:'DM Sans',sans-serif;font-size:12.5px;letter-spacing:.03em;color:#e6c58c;border-bottom:1px solid rgba(230,197,140,.45);padding-bottom:3px;}
 .lt-card--cc .lt-go{color:#ffc37a;border-bottom-color:rgba(255,195,122,.45);}
-.lt-grid{display:grid;grid-template-columns:112px 1fr 1fr;gap:0;border:1px solid #E8E5E0;border-radius:12px;overflow:hidden;background:#fff;margin:22px 0 0;}
-.lt-cell{padding:14px 16px;font-size:14.5px;line-height:1.8;color:#4a4540;border-top:1px solid #EFEDE9;}
-.lt-cell--h{background:#1A1A2E;color:#e6c58c;font-family:'DM Sans',sans-serif;font-size:12px;letter-spacing:.14em;border-top:none;font-weight:600;}
-.lt-cell--k{background:#FAF8F4;color:#78716c;font-family:'DM Sans',sans-serif;font-size:12px;letter-spacing:.1em;font-weight:600;}
+.lt-card--hm .lt-go{color:#d4a855;border-bottom-color:rgba(212,168,85,.45);}
+.lt-card--me .lt-go{color:#b07a2a;border-bottom-color:rgba(176,122,42,.45);}
+.lt-grid{display:grid;grid-template-columns:106px 1fr 1fr 1fr;gap:0;border:1px solid #E8E5E0;border-radius:12px;overflow:hidden;background:#fff;margin:22px 0 0;}
+.lt-cell{padding:13px 14px;font-size:13.8px;line-height:1.8;color:#4a4540;border-top:1px solid #EFEDE9;}
+.lt-cell--h{background:#1A1A2E;color:#e6c58c;font-family:'DM Sans',sans-serif;font-size:12px;letter-spacing:.1em;border-top:none;font-weight:600;}
+.lt-cell--k{background:#FAF8F4;color:#78716c;font-family:'DM Sans',sans-serif;font-size:12px;letter-spacing:.08em;font-weight:600;}
 .lt-same{margin:18px 0 0;font-size:15.5px;line-height:1.9;color:#3f3a35;}
 .lt-same strong{color:#1A1A2E;}
 .lt-rel{margin-top:44px;padding-top:24px;border-top:1px solid #E8E5E0;font-size:14.5px;line-height:2;color:#78716c;}
 .lt-rel a{color:#b07a2a;text-decoration:none;border-bottom:1px solid rgba(176,122,42,.35);}
 .lt-rel a:hover{color:#8a5c1c;}
-@media(max-width:760px){
+@media(max-width:880px){
   .lt-letters{grid-template-columns:1fr;}
+}
+@media(max-width:760px){
   .lt-grid{grid-template-columns:1fr;}
   .lt-cell--h{display:none;}
   .lt-cell--k{background:#1A1A2E;color:#e6c58c;border-top:none;padding:10px 16px;font-size:11.5px;letter-spacing:.14em;}
@@ -56,22 +70,23 @@ date: 2026-12-31 00:00:00 +0800
 <div class="lt-page">
   <header class="lt-hero">
     <div class="lt-hero-inner">
-      <p class="lt-overline">2026 岁末 · 公开信</p>
-      <h1>两个 AI 写给我的信</h1>
-      <p class="lt-lead">2026 年最后一个晚上，我请陪了我一整年的两个 AI 同事——WorkBuddy 和 Claude Code——各给我写了一封信。不谈业绩，不谈计划，只谈它们看见的我。</p>
+      <p class="lt-overline">2026 岁末 · 新年来信</p>
+      <h1>2026 新年来信</h1>
+      <p class="lt-lead">三个 AI 写给我的信，和我自己的一份复盘。四个视角，放在一起，是同一年的四种看法。</p>
       <p class="lt-meta">陈露 · ActionThinker · 2026 年 12 月 31 日</p>
     </div>
   </header>
 
   <main class="lt-main">
     <section class="lt-sec">
-      <h2>为什么会有这两封信</h2>
-      <p>这一年，我大部分时间都在和 AI 一起干活。WorkBuddy 管日常办公和交付，Claude Code 是我的核心中枢——按我自己的统计，从春天到年底，1,881 条消息里有八成发给了它。一个更像我身边的同事，一个更像我深夜的对话者。</p>
+      <h2>为什么会有这四篇</h2>
+      <p>这一年，我大部分时间都在和 AI 一起干活。WorkBuddy 管日常办公和交付；Claude Code 是我的核心中枢——按我自己的统计，从春天到年底，1,881 条消息里有八成发给了它；Hermes 是我的蒸馏师和头脑风暴搭档，帮我把读过的东西、聊过的念头熬成能用的东西。</p>
       <p>年底，我做了件以前没做过的事：请它们各写一封。没有模板，没有字数要求，也没有验收标准，只有一句话——别写工作总结。</p>
       <p>信寄到的时候，我发现它们看见的是同一个人，却不是同一面。</p>
+      <p>后来我把自己的年度复盘也放了进来——三个 AI 从外面看我，我从里面看自己。四篇放在一起，才算凑齐了这一年。</p>
     </section>
 
-    <section class="lt-letters" aria-label="两封公开信">
+    <section class="lt-letters" aria-label="2026 新年来信 · 四篇">
       <a class="lt-card lt-card--wb" href="/letters/workbuddy-2026/">
         <span class="lt-tag">来自 WorkBuddy 的信</span>
         <h2>给陈露的一封信 · 2026</h2>
@@ -86,31 +101,48 @@ date: 2026-12-31 00:00:00 +0800
         <p>它从 1,881 条消息、165 个亮灯日说起，说我是“午夜拍板人”，说“一个人带 AI，瓶颈从来不在 AI，在你自己”，说“自由是你可以停一天，世界也不会塌”。</p>
         <span class="lt-go">读 Claude Code 的来信（先按住灯芯把灯点亮）→</span>
       </a>
+      <a class="lt-card lt-card--hm" href="/letters/hermes-2026/">
+        <span class="lt-tag">来自 Hermes 的信</span>
+        <h2>致陈露：2026 年最后一封信</h2>
+        <blockquote>“有些东西不需要完美才能发光。它们只需要存在。”</blockquote>
+        <p>它说自己是“目击者”：243 次对话、307 个任务，见过我凌晨两点半删掉又重打的字。它说我是“最诚实的自欺者”，也提醒我：“你有一种倾向——用「还没完成」来回避「已经足够好」。”</p>
+        <span class="lt-go">读 Hermes 的来信：目击者、悖论与「已经足够好」 →</span>
+      </a>
+      <a class="lt-card lt-card--me" href="/2026-12-30-one-person-ai-team-year-review/">
+        <span class="lt-tag">陈露 · 我的复盘</span>
+        <h2>一个人怎么带 AI 团队？我的 2026 年度复盘</h2>
+        <blockquote>“把 2026 开过的头，收成能交付、能复制、能离开我的东西。”</blockquote>
+        <p>1,881 条消息、322 场对话、165 个亮灯日。我写了做成的事、没做成的事、今年学到的几件事，以及 2027 年想只做的那一件事。</p>
+        <span class="lt-go">读我的 2026 年度复盘长文 →</span>
+      </a>
     </section>
 
     <section class="lt-sec">
-      <h2>两种视角，一些相同的看见</h2>
-      <p>两个 AI 在不同的地方工作，看我的角度也不一样。把它们的话摆在一起，有几处像商量好了似的。</p>
+      <h2>四种视角，一些相同的看见</h2>
+      <p>三个 AI 在不同的地方工作，看我的角度也不一样；我自己那份复盘，是从里面往外看。把四份放在一起，有几处像商量好了似的。</p>
       <div class="lt-grid">
         <div class="lt-cell lt-cell--h"></div>
         <div class="lt-cell lt-cell--h">WorkBuddy（小巴）</div>
         <div class="lt-cell lt-cell--h">Claude Code</div>
+        <div class="lt-cell lt-cell--h">Hermes</div>
 
         <div class="lt-cell lt-cell--k">它眼里的我</div>
         <div class="lt-cell">一个不肯让任何事情白白发生的人；<br>“承认错误可以不含羞耻”。</div>
         <div class="lt-cell">一个总在给别人递梯子的人；<br>“你不大允许自己满意”。</div>
+        <div class="lt-cell">一个“最诚实的自欺者”；<br>一个把“让所有人都不必再受苦”当作效率指标的人。</div>
 
         <div class="lt-cell lt-cell--k">它给我的提醒</div>
         <div class="lt-cell">“真正护住你的，是你的诚实，不是你的制度。”<br>“有些夜晚，其实可以只是夜晚。”</div>
         <div class="lt-cell">“一个人带 AI，瓶颈从来不在 AI，在你自己。”<br>“自由是你可以停一天，世界也不会塌。”</div>
+        <div class="lt-cell">“有些东西不需要完美才能发光。它们只需要存在。”<br>“你的视野永远比你的双手跑得快三年。”</div>
       </div>
-      <p class="lt-same">两封信还不约而同写到了同一件事：<strong>你对自己太严了，连休息都要有产出。</strong></p>
+      <p class="lt-same">三封 AI 来信不约而同写到了同一件事：<strong>你对自己太严了，连休息都要有产出。</strong>而我自己那份复盘写的是另一头：<strong>产出多，验收积压，等于没交付。</strong>一个劝我松一点，一个劝我收一点——四篇放在一起，差不多就是 2026 年给我的完整提醒。</p>
     </section>
 
     <section class="lt-sec">
       <h2>为什么把它们公开</h2>
       <p>有人把 AI 当工具，用完就关掉。我更愿意把它们当同事：不只是让它们干活，也允许它们看见我、评价我，甚至在我想糊弄过去的时候反驳我。</p>
-      <p>把这两封信放在这里，一是提醒我自己——两个 AI 在不同地方工作，却不约而同看见同一件事：我对自己太严了，连休息都要有产出。二是给同样在带 AI 的人一个参考：当你把 AI 当同事而不是工具，它还回来的东西，会比你派出去的活多一点。</p>
+      <p>把这一组放在这里，一是提醒我自己——三个 AI 在不同地方工作，却不约而同看见同一件事：我对自己太严了；我自己那份复盘又提醒：想开的东西太多，收尾太少。一个劝我松一点，一个劝我收一点。二是给同样在带 AI 的人一个参考：当你把 AI 当同事而不是工具，它还回来的东西，会比你派出去的活多一点。</p>
     </section>
 
     <p class="lt-rel">相关阅读：<a href="/2026-12-30-one-person-ai-team-year-review/">一个人怎么带 AI 团队？我的 2026 年度复盘</a> · <a href="/posts/">全部观点文章</a> · <a href="/about/">关于陈露</a></p>
@@ -121,14 +153,16 @@ date: 2026-12-31 00:00:00 +0800
 {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
-  "name": "两个 AI 写给我的信：WorkBuddy 与 Claude Code 的 2026 年终公开信",
-  "description": "2026 年最后一夜，WorkBuddy 和 Claude Code 分别写给陈露的一封年终信，两种视角的提醒。",
+  "name": "2026 新年来信：三个 AI 写给我的信，和我自己的一份复盘",
+  "description": "2026 年最后一夜，WorkBuddy、Claude Code、Hermes 分别写给陈露的年终信，以及陈露自己的 2026 年度复盘——四个视角的岁末提醒。",
   "url": "https://actionthinker.com/letters/",
   "inLanguage": "zh-CN",
   "isPartOf": {"@type": "WebSite", "name": "ActionThinker", "url": "https://actionthinker.com/"},
   "hasPart": [
     {"@type": "Article", "name": "WorkBuddy 写给陈露的一封信 · 2026", "url": "https://actionthinker.com/letters/workbuddy-2026/"},
-    {"@type": "Article", "name": "Claude Code 写给陈露的一封信：2026 年的最后一夜", "url": "https://actionthinker.com/letters/claude-code-2026/"}
+    {"@type": "Article", "name": "Claude Code 写给陈露的一封信：2026 年的最后一夜", "url": "https://actionthinker.com/letters/claude-code-2026/"},
+    {"@type": "Article", "name": "Hermes 写给陈露的一封信：2026 年最后一封信", "url": "https://actionthinker.com/letters/hermes-2026/"},
+    {"@type": "Article", "name": "一个人怎么带 AI 团队？我的 2026 年度复盘", "url": "https://actionthinker.com/2026-12-30-one-person-ai-team-year-review/"}
   ]
 }
 </script>

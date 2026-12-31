@@ -438,6 +438,24 @@ a.br-btn-outline:hover { border-color: var(--gold); color: var(--gold); transfor
 @media (max-width: 480px) {
   .br-logo-wall { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* ═══ 2026 新年来信（四视角入口） ═══ */
+.br-letters { background: radial-gradient(120% 140% at 50% 0%, #243a52 0%, #1a2a3a 55%, #131f2d 100%); color: #fff; }
+.br-letters .br-section-label { color: #c9a96e; }
+.br-letters .br-section-title { color: #fff; }
+.br-letters .br-section-title em { color: #e6c58c; }
+.br-letters .br-section-desc { color: #c8d3de; }
+.br-letter-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 6px; }
+.br-letter-card { display: flex; flex-direction: column; gap: 8px; padding: 20px 18px 18px; border-radius: 14px; border: 1px solid rgba(230,197,140,.22); background: rgba(255,255,255,.05); transition: transform .25s, background .25s, border-color .25s; }
+.br-letter-card:hover { transform: translateY(-3px); background: rgba(255,255,255,.10); border-color: rgba(230,197,140,.5); }
+.br-letter-card span { font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: .14em; color: #c9a96e; }
+.br-letter-card strong { font-family: 'Cormorant Garamond', 'Noto Serif SC', serif; font-size: 16.5px; font-weight: 600; line-height: 1.5; color: #fff; }
+.br-letter-card i { font-style: normal; font-family: 'DM Sans', sans-serif; font-size: 12px; color: #c9a96e; margin-top: auto; padding-top: 6px; }
+.br-letter-more { margin: 22px 0 0; text-align: center; }
+.br-letter-more a { display: inline-block; font-family: 'DM Sans', sans-serif; font-size: 13.5px; letter-spacing: .05em; color: #1a2a3a; background: #e6c58c; padding: 11px 26px; border-radius: 999px; font-weight: 600; transition: background .25s; }
+.br-letter-more a:hover { background: #f3dfba; }
+@media (max-width: 860px) { .br-letter-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .br-letter-grid { grid-template-columns: 1fr; } }
 </style>
 
 <div class="br-page">
@@ -869,6 +887,38 @@ a.br-btn-outline:hover { border-color: var(--gold); color: var(--gold); transfor
       <div class="br-proof-label">持续输出</div>
       <p class="br-clients"><strong>81 篇</strong>观点文章（2014年至今） · 数英网认证作者 <strong>14 篇</strong>收录文章 · <a href="/posts/" style="color:var(--gold);font-weight:600">查看全部观点 →</a></p>
     </div>
+  </div>
+</section>
+
+<!-- ═══ 2026 新年来信 ═══ -->
+<section class="br-section br-letters" id="br-letters">
+  <div class="br-container">
+    <div class="br-section-label">2026 岁末 · 新年来信</div>
+    <h2 class="br-section-title">四个视角的 <em>2026</em> 岁末提醒</h2>
+    <p class="br-section-desc">三个 AI 同事各给我写了一封信，我自己也写了一份年度复盘。同一年的四种看法。</p>
+    <div class="br-letter-grid">
+      <a class="br-letter-card" href="/letters/workbuddy-2026/">
+        <span>WorkBuddy · 小巴</span>
+        <strong>关于诚实、护栏与休息</strong>
+        <i>读信 →</i>
+      </a>
+      <a class="br-letter-card" href="/letters/claude-code-2026/">
+        <span>Claude Code</span>
+        <strong>关于瓶颈、自由与收尾</strong>
+        <i>读信 →</i>
+      </a>
+      <a class="br-letter-card" href="/letters/hermes-2026/">
+        <span>Hermes</span>
+        <strong>关于目击、悖论与「已经足够好」</strong>
+        <i>读信 →</i>
+      </a>
+      <a class="br-letter-card" href="/2026-12-30-one-person-ai-team-year-review/">
+        <span>陈露 · 我的复盘</span>
+        <strong>一个人怎么带 AI 团队？</strong>
+        <i>读文章 →</i>
+      </a>
+    </div>
+    <div class="br-letter-more"><a href="/letters/">进入「2026 新年来信」专题，读全部四篇 →</a></div>
   </div>
 </section>
 

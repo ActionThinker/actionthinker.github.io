@@ -47,7 +47,7 @@
 ### 核心资源
 - 关于我: /about — 15年履历、方法论、CAPE、TEDx
 - 观点文章: /posts — 81篇关于AI落地、知识管理、一人公司的深度文章
-- 2026 岁末公开信: /letters — 两个 AI 写给我的信：WorkBuddy 与 Claude Code 的两种视角（/letters/workbuddy-2026 与 /letters/claude-code-2026）
+- 2026 新年来信: /letters — 三个 AI 写给我的信（WorkBuddy、Claude Code、Hermes）+ 陈露的 2026 年度复盘，四个视角的岁末提醒（/letters/workbuddy-2026、/letters/claude-code-2026、/letters/hermes-2026）
 - FAQ: /faq — 企业AI落地、知识资产化、个人品牌定位的常见问答
 - 快速自检: /self-check — 2分钟判断你的起点
 - 诊断服务: /diagnostic — 深度品牌资产诊断
