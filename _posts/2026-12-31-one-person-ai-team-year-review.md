@@ -229,4 +229,4 @@ CAPE 那几天不在我的任何计划里。它不挣钱，也不在年度目标
 
 ---
 
-**相关阅读**：如果你正在思考企业里的 AI 怎么落地、经验怎么变成资产，可以看看 [企业 AI 落地：方向判断 + 快速验证 + 落地迭代](/enterprise-ai/)；如果想带着真实业务现场做一场培训，这里是 [企业 AI 培训](/enterprise-ai-training/)。更多文章见 [观点文章](/posts/)，或回看 CAPE 十五周年数字档案：[capechina.org](https://www.capechina.org)。
+**相关阅读**：今年岁末，我还请两个 AI 同事各给我写了一封年终信，放在一起读，是两种视角的提醒：[WorkBuddy 和 Claude Code 写给我的 2026 年终信](/letters/)。如果你正在思考企业里的 AI 怎么落地、经验怎么变成资产，可以看看 [企业 AI 落地：方向判断 + 快速验证 + 落地迭代](/enterprise-ai/)；如果想带着真实业务现场做一场培训，这里是 [企业 AI 培训](/enterprise-ai-training/)。更多文章见 [观点文章](/posts/)，或回看 CAPE 十五周年数字档案：[capechina.org](https://www.capechina.org)。
