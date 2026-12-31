@@ -166,3 +166,12 @@ GEO 规则生效日期：2026-06-28*
 - Python >= 3.10
 - 依赖：`pip install -r atmcp/requirements.txt`
 - 内容来源：本地 repo 克隆（设置 `ACTIONTHINKER_REPO_PATH` 环境变量或自动检测）
+
+---
+
+## 文章版式标准（2026-12-31 起）
+
+- 所有 `_posts/` 观点文章统一由 `_layouts/post.html` 渲染「杂志阅读版式 v1.0」：深色封面 → 米色纸面正文 → 文末 ✦/标签 → CTA → 上下篇；不再使用旧 `header.html` hero 与 `blog-post` 容器。
+- 完整规范（Token / 元素规则 / front matter / 写稿约定 / 发布检查）：`_docs/post-layout-standard.md`。
+- 不要给文章加内联样式；结构统一用 `##`（自动编号 01/02…）、`###`（FAQ/子标题）、`**重点**`、`>`、列表、表格。正文不要写 H1。
+- `_includes/post-cta.html` 已改为 `.mag-cta` 结构，保留原 `cta_*` front matter 逻辑。
